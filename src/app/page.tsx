@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import HeroSection from "@/components/HeroSection";
+import AppStoreBadge from "@/components/AppStoreBadge";
+import { APP_STORE_URL } from "@/data/products";
 import {
   Cloud,
   Shield,
@@ -240,6 +242,38 @@ export default function Home() {
                 <p className="text-gray-400 text-sm leading-relaxed">{p.desc}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Our Products: Texsy */}
+      <section id="products" className="section-padding bg-[#0b0b0d] text-white overflow-hidden">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <p className="text-[#e0364a] font-semibold text-sm tracking-widest uppercase mb-3">Our Products</p>
+            <div className="flex items-center gap-4">
+              <Image src="/products/texsy/texsy-icon.png" alt="Texsy app icon" width={64} height={64} className="rounded-2xl" />
+              <h2 className="text-3xl sm:text-4xl font-bold">Texsy</h2>
+            </div>
+            <p className="mt-5 text-2xl font-semibold text-balance">Meet people at the same place, right now.</p>
+            <p className="mt-4 text-gray-300 leading-relaxed">
+              Our own app. Texsy shows you who is at the same café, bar or hotel as you, right now. No endless
+              swiping, just real people in the same room, and chats that stay with you after you leave.
+              Now live in New York.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <AppStoreBadge href={APP_STORE_URL} />
+              <Link
+                href="/products/texsy/"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-[#b91c2e] font-bold rounded-lg hover:bg-[#d4243a] transition-colors"
+              >
+                Learn more <ArrowRight size={18} />
+              </Link>
+            </div>
+          </div>
+          <div className="flex justify-center gap-4 sm:gap-6">
+            <Image src="/products/texsy/screen-1.jpg" alt="Texsy app screenshot" width={600} height={1300} className="w-36 sm:w-52 h-auto rounded-3xl shadow-2xl shadow-black/60" />
+            <Image src="/products/texsy/screen-3.jpg" alt="Texsy app screenshot" width={600} height={1300} className="w-36 sm:w-52 h-auto rounded-3xl shadow-2xl shadow-black/60 mt-10" />
           </div>
         </div>
       </section>
