@@ -21,9 +21,9 @@ import AppStoreBadge from "@/components/AppStoreBadge";
 import { APP_STORE_URL } from "@/data/products";
 
 export const metadata = {
-  title: "Texsy: Meet People at the Same Place | MAA Global Tech",
+  title: "Texsy: Venue-Based Social Discovery | MAA Global Tech",
   description:
-    "Texsy by MAA Global Tech shows you who is at the same café, bar or hotel as you, right now. No swiping, just real people nearby. Now live in New York on the App Store.",
+    "Texsy is a venue-based social discovery platform developed and owned by MAA Global Tech. Discover and connect with people at the same café, hotel or venue. Now live in New York on the App Store.",
 };
 
 const steps = [
@@ -57,9 +57,12 @@ export default function TexsyPage() {
           <div>
             <nav className="text-sm text-gray-400 flex flex-wrap gap-1">
               <Link href="/" className="hover:text-white">Home</Link> /
-              <Link href="/products/" className="hover:text-white">Products</Link> /
+              <Link href="/products/" className="hover:text-white">Products &amp; Innovation</Link> /
               <span className="text-white">Texsy</span>
             </nav>
+            <p className="mt-6 inline-block rounded-full border border-white/15 px-4 py-1.5 text-xs text-gray-300">
+              A proprietary technology product of MAA Global Tech
+            </p>
             <div className="mt-8 flex items-center gap-4">
               <Image src="/products/texsy/texsy-icon.png" alt="Texsy app icon" width={80} height={80} className="rounded-2xl" />
               <div>
@@ -99,13 +102,13 @@ export default function TexsyPage() {
       {/* The idea */}
       <section className="section-padding bg-white">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-primary-500 font-semibold text-sm tracking-widest uppercase mb-3">Why we built Texsy</p>
+          <p className="text-primary-500 font-semibold text-sm tracking-widest uppercase mb-3">Why MAA Global Tech built Texsy</p>
           <h2 className="text-3xl sm:text-4xl font-bold text-navy-800 text-balance">
-            Dating apps show you a whole city. Texsy shows you the room you&apos;re in.
+            Most apps show you a whole city. Texsy shows you the room you&apos;re in.
           </h2>
           <p className="mt-5 text-lg text-gray-500 leading-relaxed">
-            Most apps match you with people who could be miles away, and the conversation rarely turns into a
-            meeting. Texsy works the other way round: it only shows people at the same physical place as you, at
+            Most social apps connect you with people who could be miles away, and the conversation rarely turns
+            into a real meeting. Texsy works the other way round: it only shows people at the same physical place as you, at
             the same moment. You already share a spot, so saying hi and meeting in person is easy.
           </p>
           <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -192,8 +195,9 @@ export default function TexsyPage() {
               texsy.app <ArrowRight size={18} />
             </a>
           </div>
-          <Link href="/products/" className="mt-10 inline-flex items-center gap-2 text-sm text-gray-300 hover:text-white">
-            <ArrowLeft size={16} /> All products
+          <p className="mt-10 text-sm text-gray-300">Developed as a digital product initiative of MAA Global Tech.</p>
+          <Link href="/products/" className="mt-4 inline-flex items-center gap-2 text-sm text-gray-300 hover:text-white">
+            <ArrowLeft size={16} /> Products &amp; Innovation
           </Link>
         </div>
       </section>

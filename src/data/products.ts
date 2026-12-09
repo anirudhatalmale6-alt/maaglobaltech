@@ -17,10 +17,10 @@ export const products: Product[] = [
   {
     slug: "texsy",
     name: "Texsy",
-    tagline: "Meet people at the same place, right now",
-    category: "Social & Dating App",
+    tagline: "Texsy – Venue-Based Social Discovery",
+    category: "Proprietary Technology",
     summary:
-      "Texsy shows you who is at the same café, bar, hotel or venue as you, right now. No endless swiping through a whole city: just real people in the same room, and chats that stay with you after you leave.",
+      "A proprietary technology product initiative from MAA Global Tech. Texsy is a venue-based social discovery platform that helps people discover and connect with others in the same real-world venues, such as cafés, hotels and lounges.",
     icon: "/products/texsy/texsy-icon.png",
     status: "Now live in New York",
     platforms: ["iPhone (App Store)", "Android (coming soon)", "Web (texsy.app)"],

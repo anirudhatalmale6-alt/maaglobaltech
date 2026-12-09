@@ -1,8 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import HeroSection from "@/components/HeroSection";
-import AppStoreBadge from "@/components/AppStoreBadge";
-import { APP_STORE_URL } from "@/data/products";
 import {
   Cloud,
   Shield,
@@ -161,6 +159,37 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Featured Product: Texsy (a product of MAA Global Tech) */}
+      <section id="featured-product" className="section-padding bg-white pt-0">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <p className="text-primary-500 font-semibold text-sm tracking-widest uppercase mb-3">Featured Product</p>
+            <h2 className="text-3xl sm:text-4xl font-bold text-navy-800">Innovation Beyond IT Services</h2>
+            <p className="mt-4 text-gray-500 leading-relaxed">
+              We don&apos;t just deliver technology solutions; we also build innovative digital products that create
+              new opportunities and transform how people connect.
+            </p>
+          </div>
+          <Link
+            href="/products/texsy/"
+            className="group mx-auto flex max-w-4xl flex-col sm:flex-row items-center gap-6 rounded-2xl border border-gray-100 p-6 sm:p-8 hover:border-primary-200 hover:shadow-lg hover:shadow-primary-100/30 transition-all"
+          >
+            <Image src="/products/texsy/texsy-icon.png" alt="Texsy app icon" width={96} height={96} className="rounded-2xl shadow-md shrink-0" />
+            <div className="text-center sm:text-left">
+              <h3 className="text-xl font-bold text-navy-800">Texsy – Meet People Where Life Happens</h3>
+              <p className="mt-2 text-gray-500 text-sm leading-relaxed">
+                A venue-based social discovery platform designed to help people discover and connect with others in
+                the same real-world venues.
+              </p>
+              <span className="inline-flex items-center gap-1 text-primary-500 font-semibold text-sm mt-4 group-hover:gap-2 transition-all">
+                Discover Texsy <ArrowRight size={16} />
+              </span>
+            </div>
+          </Link>
+          <p className="mt-5 text-center text-xs text-gray-400">Developed as a digital product initiative of MAA Global Tech.</p>
+        </div>
+      </section>
+
       {/* Why Choose Us */}
       <section className="section-padding bg-gray-50">
         <div className="max-w-7xl mx-auto">
@@ -242,38 +271,6 @@ export default function Home() {
                 <p className="text-gray-400 text-sm leading-relaxed">{p.desc}</p>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Our Products: Texsy */}
-      <section id="products" className="section-padding bg-[#0b0b0d] text-white overflow-hidden">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <p className="text-[#e0364a] font-semibold text-sm tracking-widest uppercase mb-3">Our Products</p>
-            <div className="flex items-center gap-4">
-              <Image src="/products/texsy/texsy-icon.png" alt="Texsy app icon" width={64} height={64} className="rounded-2xl" />
-              <h2 className="text-3xl sm:text-4xl font-bold">Texsy</h2>
-            </div>
-            <p className="mt-5 text-2xl font-semibold text-balance">Meet people at the same place, right now.</p>
-            <p className="mt-4 text-gray-300 leading-relaxed">
-              Our own app. Texsy shows you who is at the same café, bar or hotel as you, right now. No endless
-              swiping, just real people in the same room, and chats that stay with you after you leave.
-              Now live in New York.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <AppStoreBadge href={APP_STORE_URL} />
-              <Link
-                href="/products/texsy/"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-[#b91c2e] font-bold rounded-lg hover:bg-[#d4243a] transition-colors"
-              >
-                Learn more <ArrowRight size={18} />
-              </Link>
-            </div>
-          </div>
-          <div className="flex justify-center gap-4 sm:gap-6">
-            <Image src="/products/texsy/screen-1.jpg" alt="Texsy app screenshot" width={600} height={1300} className="w-36 sm:w-52 h-auto rounded-3xl shadow-2xl shadow-black/60" />
-            <Image src="/products/texsy/screen-3.jpg" alt="Texsy app screenshot" width={600} height={1300} className="w-36 sm:w-52 h-auto rounded-3xl shadow-2xl shadow-black/60 mt-10" />
           </div>
         </div>
       </section>

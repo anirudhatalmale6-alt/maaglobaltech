@@ -5,17 +5,19 @@ import AnimatedHero from "@/components/AnimatedHero";
 import { products } from "@/data/products";
 
 export const metadata = {
-  title: "Our Products | MAA Global Tech",
+  title: "Products & Innovation | MAA Global Tech",
   description:
-    "Products built by MAA Global Tech Inc, including Texsy, the app that shows you who is at the same café, bar or hotel as you, right now.",
+    "Proprietary technology products developed and owned by MAA Global Tech Inc, including Texsy, a venue-based social discovery platform.",
 };
 
 export default function ProductsPage() {
   return (
     <>
-      <AnimatedHero label="Our Products" titleWhite="Technology We" titleGradient="Build Ourselves">
+      <AnimatedHero label="Products & Innovation" titleWhite="Innovation Beyond" titleGradient="IT Services">
         <p className="text-lg text-gray-300 leading-relaxed">
-          Alongside our consulting work, MAA Global Tech designs, builds and runs its own digital products.
+          Alongside IT consulting, technology solutions, software development and IT staffing, MAA Global Tech
+          builds its own digital products. They show our product innovation and software development capabilities
+          in action.
         </p>
       </AnimatedHero>
 
@@ -50,7 +52,7 @@ export default function ProductsPage() {
                   href={`/products/${p.slug}/`}
                   className="mt-8 inline-flex items-center gap-2 px-6 py-3 bg-primary-500 text-white font-bold rounded-lg hover:bg-primary-600 transition-colors shadow-md shadow-primary-500/20"
                 >
-                  Learn more about {p.name} <ArrowRight size={18} />
+                  Explore {p.name} <ArrowRight size={18} />
                 </Link>
               </div>
               <div className="lg:col-span-2 flex justify-center gap-4">
