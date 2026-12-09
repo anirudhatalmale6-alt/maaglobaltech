@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import HeroSection from "@/components/HeroSection";
 import {
   Cloud,
   Shield,
@@ -6,7 +8,6 @@ import {
   Cpu,
   Settings,
   Globe,
-  ChevronRight,
   CheckCircle2,
   Star,
   ArrowRight,
@@ -67,7 +68,7 @@ const reasons = [
 const industries = [
   { icon: Landmark, label: "Financial Services" },
   { icon: HeartPulse, label: "Healthcare" },
-  { icon: ShoppingCart, label: "Retail & E-Commerce" },
+  { icon: ShoppingCart, label: "Retail & E‑Commerce" },
   { icon: Factory, label: "Manufacturing" },
   { icon: GraduationCap, label: "Education" },
   { icon: Building2, label: "Government" },
@@ -104,46 +105,7 @@ const testimonials = [
 export default function Home() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-navy-900 via-navy-800 to-primary-800 text-white">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 left-10 w-72 h-72 bg-accent rounded-full blur-3xl" />
-          <div className="absolute bottom-20 right-10 w-96 h-96 bg-primary-400 rounded-full blur-3xl" />
-        </div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28 lg:py-40">
-          <div className="max-w-3xl">
-            <p className="text-accent font-semibold text-sm tracking-widest uppercase mb-4">
-              IT Consulting. Solutions. Success.
-            </p>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-              Technology That Drives{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-primary-300">
-                Business Growth
-              </span>
-            </h1>
-            <p className="text-lg sm:text-xl text-gray-300 leading-relaxed mb-10 max-w-2xl">
-              MAA Global Tech Inc partners with forward-thinking organizations to deliver innovative
-              IT consulting, cloud solutions, and digital transformation services that create measurable impact.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-accent text-navy-900 font-bold rounded-lg hover:bg-blue-300 transition-colors shadow-lg shadow-accent/20"
-              >
-                Schedule a Consultation
-                <ArrowRight size={18} />
-              </Link>
-              <Link
-                href="#services"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-white/20 text-white font-semibold rounded-lg hover:border-accent hover:text-accent transition-colors"
-              >
-                Explore Services
-              </Link>
-            </div>
-          </div>
-        </div>
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-white to-transparent" />
-      </section>
+      <HeroSection />
 
       {/* Stats Bar */}
       <section className="relative -mt-12 z-10">
@@ -186,10 +148,10 @@ export default function Home() {
                 <h3 className="text-xl font-bold text-navy-800 mb-3">{s.title}</h3>
                 <p className="text-gray-500 text-sm leading-relaxed">{s.desc}</p>
                 <Link
-                  href="/contact"
+                  href="/contact/"
                   className="inline-flex items-center gap-1 text-primary-500 font-semibold text-sm mt-5 hover:gap-2 transition-all"
                 >
-                  Learn More <ChevronRight size={16} />
+                  Get Started <ArrowRight size={16} />
                 </Link>
               </div>
             ))}
@@ -220,14 +182,16 @@ export default function Home() {
               </ul>
             </div>
             <div className="relative">
-              <div className="bg-gradient-to-br from-primary-500 to-navy-800 rounded-2xl p-10 text-white">
-                <h3 className="text-2xl font-bold mb-4">Ready to Transform Your Business?</h3>
-                <p className="text-blue-100 leading-relaxed mb-6">
+              <div className="rounded-2xl overflow-hidden">
+                <Image src="/transform.jpg" alt="Ready to Transform Your Business" width={600} height={400} className="w-full h-auto rounded-2xl" />
+              </div>
+              <div className="mt-6 text-center">
+                <p className="text-gray-600 leading-relaxed mb-4">
                   Let our experts assess your technology needs and design a solution that delivers real results.
                 </p>
                 <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-white text-primary-600 font-bold rounded-lg hover:bg-blue-50 transition-colors"
+                  href="/contact/"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-primary-500 text-white font-bold rounded-lg hover:bg-primary-600 transition-colors shadow-md shadow-primary-500/20"
                 >
                   Free Consultation <ArrowRight size={18} />
                 </Link>
@@ -317,7 +281,7 @@ export default function Home() {
             transformation, MAA Global Tech is here to help.
           </p>
           <Link
-            href="/contact"
+            href="/contact/"
             className="inline-flex items-center gap-2 px-10 py-4 bg-white text-primary-600 font-bold rounded-lg hover:bg-blue-50 transition-colors shadow-lg"
           >
             Start Your Journey <ArrowRight size={18} />

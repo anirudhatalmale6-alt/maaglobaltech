@@ -1,11 +1,11 @@
 import Link from "next/link";
+import Image from "next/image";
+import AnimatedHero from "@/components/AnimatedHero";
 import {
   Target,
   Eye,
   Heart,
-  Users,
   Award,
-  TrendingUp,
   ArrowRight,
   Zap,
   ShieldCheck,
@@ -63,24 +63,12 @@ const team = [
 export default function AboutPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="bg-gradient-to-br from-navy-900 via-navy-800 to-primary-800 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
-          <div className="max-w-3xl">
-            <p className="text-accent font-semibold text-sm tracking-widest uppercase mb-4">About Us</p>
-            <h1 className="text-4xl sm:text-5xl font-bold leading-tight mb-6">
-              Building Technology{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-primary-300">
-                That Matters
-              </span>
-            </h1>
-            <p className="text-lg text-gray-300 leading-relaxed">
-              MAA Global Tech Inc is an IT consulting firm committed to helping organizations
-              harness the power of technology to achieve their business objectives.
-            </p>
-          </div>
-        </div>
-      </section>
+      <AnimatedHero label="About Us" titleWhite="Building Technology" titleGradient="That Matters" imageSrc="/about-hero.jpg" imageAlt="AI Technology">
+        <p className="text-lg text-gray-300 leading-relaxed">
+          MAA Global Tech Inc is an IT consulting firm committed to helping organizations
+          harness the power of technology to achieve their business objectives.
+        </p>
+      </AnimatedHero>
 
       {/* Mission & Vision */}
       <section className="section-padding bg-white">
@@ -147,19 +135,8 @@ export default function AboutPage() {
                 </p>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-6">
-              {[
-                { icon: Users, num: "50+", label: "Enterprise Clients" },
-                { icon: Award, num: "200+", label: "Projects Completed" },
-                { icon: TrendingUp, num: "15+", label: "Years in Business" },
-                { icon: Heart, num: "98%", label: "Client Satisfaction" },
-              ].map((s) => (
-                <div key={s.label} className="bg-white p-6 rounded-xl border border-gray-100 text-center shadow-sm">
-                  <s.icon size={28} className="text-primary-500 mx-auto mb-3" />
-                  <p className="text-2xl font-bold text-navy-800">{s.num}</p>
-                  <p className="text-xs text-gray-500 mt-1">{s.label}</p>
-                </div>
-              ))}
+            <div className="relative rounded-2xl overflow-hidden shadow-lg">
+              <Image src="/about-story.jpg" alt="Business Growth" width={700} height={400} className="w-full h-auto rounded-2xl" />
             </div>
           </div>
         </div>
@@ -218,7 +195,7 @@ export default function AboutPage() {
             can help transform your business.
           </p>
           <Link
-            href="/contact"
+            href="/contact/"
             className="inline-flex items-center gap-2 px-10 py-4 bg-white text-primary-600 font-bold rounded-lg hover:bg-blue-50 transition-colors shadow-lg"
           >
             Get In Touch <ArrowRight size={18} />

@@ -7,10 +7,10 @@ import { Menu, X } from "lucide-react";
 
 const navLinks = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About Us" },
+  { href: "/about/", label: "About Us" },
   { href: "/#services", label: "Services" },
   { href: "/#testimonials", label: "Testimonials" },
-  { href: "/contact", label: "Contact" },
+  { href: "/contact/", label: "Contact" },
 ];
 
 export default function Navbar() {
@@ -20,10 +20,10 @@ export default function Navbar() {
     <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
       <div className="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 h-20">
         <Link href="/" className="flex items-center gap-3">
-          <Image src="/logo.jpg" alt="MAA Global Tech" width={48} height={48} className="rounded" />
+          <Image src="/logo.jpg" alt="MAA Global Tech" width={64} height={64} className="rounded" />
           <div className="hidden sm:block">
-            <span className="text-xl font-bold text-navy-800">MAA Global Tech</span>
-            <span className="block text-[10px] tracking-[0.2em] text-primary-500 font-semibold uppercase -mt-0.5">
+            <span className="text-2xl font-bold text-navy-800">MAA Global Tech</span>
+            <span className="block text-[11px] tracking-[0.2em] text-primary-500 font-semibold uppercase -mt-0.5">
               IT Consulting. Solutions. Success.
             </span>
           </div>
@@ -40,7 +40,7 @@ export default function Navbar() {
             </Link>
           ))}
           <Link
-            href="/contact"
+            href="/contact/"
             className="ml-2 px-6 py-2.5 bg-primary-500 text-white text-sm font-semibold rounded-lg hover:bg-primary-600 transition-colors shadow-md shadow-primary-500/20"
           >
             Get Started
@@ -70,7 +70,7 @@ export default function Navbar() {
               </Link>
             ))}
             <Link
-              href="/contact"
+              href="/contact/"
               onClick={() => setOpen(false)}
               className="block text-center mt-3 px-6 py-2.5 bg-primary-500 text-white text-sm font-semibold rounded-lg"
             >

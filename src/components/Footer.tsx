@@ -4,9 +4,9 @@ import { Mail, Phone, MapPin } from "lucide-react";
 
 const quickLinks = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About Us" },
+  { href: "/about/", label: "About Us" },
   { href: "/#services", label: "Services" },
-  { href: "/contact", label: "Contact" },
+  { href: "/contact/", label: "Contact" },
 ];
 
 const services = [
@@ -65,11 +65,11 @@ export default function Footer() {
             <ul className="space-y-3">
               <li className="flex items-start gap-3 text-sm">
                 <Mail size={16} className="mt-0.5 text-accent flex-shrink-0" />
-                <span>info@maaglobaltech.com</span>
+                <span>maaglobal@maaglobaltech.com</span>
               </li>
               <li className="flex items-start gap-3 text-sm">
                 <Phone size={16} className="mt-0.5 text-accent flex-shrink-0" />
-                <span>Contact us for details</span>
+                <span>+1 (838) 290-8652</span>
               </li>
               <li className="flex items-start gap-3 text-sm">
                 <MapPin size={16} className="mt-0.5 text-accent flex-shrink-0" />
@@ -84,8 +84,8 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} MAA Global Tech Inc. All rights reserved.
           </p>
           <div className="flex gap-6 text-sm text-gray-500">
-            <Link href="/contact" className="hover:text-accent transition-colors">Privacy Policy</Link>
-            <Link href="/contact" className="hover:text-accent transition-colors">Terms of Service</Link>
+            <Link href="/contact/" className="hover:text-accent transition-colors">Privacy Policy</Link>
+            <Link href="/contact/" className="hover:text-accent transition-colors">Terms of Service</Link>
           </div>
         </div>
       </div>

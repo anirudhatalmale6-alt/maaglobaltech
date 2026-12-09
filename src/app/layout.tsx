@@ -20,6 +20,14 @@ export const metadata: Metadata = {
   description:
     "MAA Global Tech Inc delivers innovative IT consulting, cloud solutions, cybersecurity, data analytics, and digital transformation services to businesses worldwide.",
   keywords: "IT consulting, cloud solutions, cybersecurity, data analytics, digital transformation, managed IT services",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16" },
+      { url: "/icon-32.png", sizes: "32x32" },
+      { url: "/icon-192.png", sizes: "192x192" },
+    ],
+    apple: "/icon-180.png",
+  },
 };
 
 export default function RootLayout({

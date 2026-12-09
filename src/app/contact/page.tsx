@@ -2,18 +2,19 @@
 
 import { useState } from "react";
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle } from "lucide-react";
+import AnimatedHero from "@/components/AnimatedHero";
 
 const contactInfo = [
   {
     icon: Mail,
     label: "Email Us",
-    value: "info@maaglobaltech.com",
+    value: "maaglobal@maaglobaltech.com",
     desc: "We respond within 24 hours",
   },
   {
     icon: Phone,
     label: "Call Us",
-    value: "Contact for details",
+    value: "+1 (838) 290-8652",
     desc: "Mon-Fri, 9AM - 6PM EST",
   },
   {
@@ -30,8 +31,12 @@ const contactInfo = [
   },
 ];
 
+const API_URL = "https://5tb6kpn7kl.execute-api.us-east-1.amazonaws.com/contact";
+
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -40,30 +45,31 @@ export default function ContactPage() {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSending(true);
+    setError("");
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      if (res.ok) {
+        setSubmitted(true);
+      } else {
+        setError("Something went wrong. Please try again or email us directly.");
+      }
+    } catch {
+      setError("Something went wrong. Please try again or email us directly.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
     <>
-      {/* Hero */}
-      <section className="bg-gradient-to-br from-navy-900 via-navy-800 to-primary-800 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
-          <div className="max-w-3xl">
-            <p className="text-accent font-semibold text-sm tracking-widest uppercase mb-4">Contact Us</p>
-            <h1 className="text-4xl sm:text-5xl font-bold leading-tight mb-6">
-              Let&apos;s Start a{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-primary-300">
-                Conversation
-              </span>
-            </h1>
-            <p className="text-lg text-gray-300 leading-relaxed">
-              Have a question, need a quote, or ready to start your next project? We&apos;d love to hear from you.
-            </p>
-          </div>
-        </div>
-      </section>
+      <AnimatedHero label="Contact Us" titleWhite="Let's Start a" titleGradient="Conversation" />
 
       {/* Contact Info Cards */}
       <section className="relative -mt-10 z-10 mb-10">
@@ -169,12 +175,16 @@ export default function ContactPage() {
                     placeholder="Tell us about your project or question..."
                   />
                 </div>
+                {error && (
+                  <p className="text-red-500 text-sm text-center">{error}</p>
+                )}
                 <div className="text-center">
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 px-10 py-4 bg-primary-500 text-white font-bold rounded-lg hover:bg-primary-600 transition-colors shadow-md shadow-primary-500/20"
+                    disabled={sending}
+                    className="inline-flex items-center gap-2 px-10 py-4 bg-primary-500 text-white font-bold rounded-lg hover:bg-primary-600 transition-colors shadow-md shadow-primary-500/20 disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    Send Message <Send size={18} />
+                    {sending ? "Sending..." : "Send Message"} {!sending && <Send size={18} />}
                   </button>
                 </div>
               </form>
