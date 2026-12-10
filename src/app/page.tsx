@@ -159,37 +159,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured Product: Texsy (a product of MAA Global Tech) */}
-      <section id="featured-product" className="section-padding bg-white pt-0">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <p className="text-primary-500 font-semibold text-sm tracking-widest uppercase mb-3">Featured Product</p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-navy-800">Innovation Beyond IT Services</h2>
-            <p className="mt-4 text-gray-500 leading-relaxed">
-              We don&apos;t just deliver technology solutions; we also build innovative digital products that create
-              new opportunities and transform how people connect.
-            </p>
-          </div>
-          <Link
-            href="/products/texsy/"
-            className="group mx-auto flex max-w-4xl flex-col sm:flex-row items-center gap-6 rounded-2xl border border-gray-100 p-6 sm:p-8 hover:border-primary-200 hover:shadow-lg hover:shadow-primary-100/30 transition-all"
-          >
-            <Image src="/products/texsy/texsy-icon.png" alt="Texsy app icon" width={96} height={96} className="rounded-2xl shadow-md shrink-0" />
-            <div className="text-center sm:text-left">
-              <h3 className="text-xl font-bold text-navy-800">Texsy – Meet People Where Life Happens</h3>
-              <p className="mt-2 text-gray-500 text-sm leading-relaxed">
-                A venue-based social discovery platform designed to help people discover and connect with others in
-                the same real-world venues.
-              </p>
-              <span className="inline-flex items-center gap-1 text-primary-500 font-semibold text-sm mt-4 group-hover:gap-2 transition-all">
-                Discover Texsy <ArrowRight size={16} />
-              </span>
-            </div>
-          </Link>
-          <p className="mt-5 text-center text-xs text-gray-400">Developed as a digital product initiative of MAA Global Tech.</p>
-        </div>
-      </section>
-
       {/* Why Choose Us */}
       <section className="section-padding bg-gray-50">
         <div className="max-w-7xl mx-auto">
